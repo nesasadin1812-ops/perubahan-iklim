@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fisika – Perubahan Iklim</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background: #f4f9ff;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e90ff, #00bcd4);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    nav {
+      background: #0f4c75;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 30px;
+      margin: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #0f4c75;
+    }
+    .rumus {
+      background: #eef6ff;
+      padding: 15px;
+      border-left: 5px solid #1e90ff;
+      font-size: 18px;
+      margin: 15px 0;
+    }
+    .contoh {
+      background: #fff7e6;
+      padding: 15px;
+      border-left: 5px solid #ff9800;
+      margin: 15px 0;
+    }
+    canvas {
+      display: block;
+      margin: 20px auto;
+      background: #e3f2fd;
+      border-radius: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0f4c75;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Website Fisika: Perubahan Iklim</h1>
+  <p>Belajar konsep fisika di balik perubahan iklim secara sederhana dan interaktif</p>
+</header>
+
+<nav>
+  <a href="#apersepsi">Apersepsi</a>
+  <a href="#pengertian">Pengertian</a>
+  <a href="#rumus">Rumus Fisika</a>
+  <a href="#contoh">Contoh Soal</a>
+  <a href="#animasi">Animasi</a>
+</nav>
+
+<section id="apersepsi">
+  <h2>Pengantar / Apersepsi</h2>
+  <p>
+    Pernahkah kamu merasa cuaca saat ini terasa lebih panas dibandingkan beberapa tahun lalu? 
+    Fenomena tersebut tidak terjadi secara kebetulan. Dalam fisika, perubahan iklim dapat dijelaskan 
+    melalui konsep energi, radiasi matahari, dan efek rumah kaca. Materi ini akan membantu kamu 
+    memahami bagaimana hukum fisika berperan dalam perubahan iklim.
+  </p>
+</section>
+
+<section id="pengertian">
+  <h2>Pengertian Perubahan Iklim</h2>
+  <p>
+    Perubahan iklim adalah perubahan jangka panjang pada pola suhu dan cuaca di Bumi. 
+    Dari sudut pandang fisika, perubahan iklim berkaitan erat dengan ketidakseimbangan energi 
+    antara energi matahari yang masuk ke Bumi dan energi panas yang dipancarkan kembali ke luar angkasa.
+  </p>
+</section>
+
+<section id="rumus">
+  <h2>Rumus Fisika yang Berkaitan</h2>
+  <div class="rumus">
+    <strong>1. Energi Radiasi Matahari</strong><br>
+    E = σ · A · T<sup>4</sup>
+    <p>
+      Keterangan:<br>
+      E = energi radiasi (W)<br>
+      σ = konstanta Stefan-Boltzmann (5,67 × 10<sup>-8</sup> W/m<sup>2</sup>K<sup>4</sup>)<br>
+      A = luas permukaan (m<sup>2</sup>)<br>
+      T = suhu mutlak (K)
+    </p>
+  </div>
+
+  <div class="rumus">
+    <strong>2. Keseimbangan Energi Bumi</strong><br>
+    Energi Masuk = Energi Keluar
+    <p>
+      Jika energi yang terperangkap lebih besar daripada energi yang keluar, maka suhu Bumi akan meningkat.
+    </p>
+  </div>
+</section>
+
+<section id="contoh">
+  <h2>Contoh Soal</h2>
+  <div class="contoh">
+    <p><strong>Soal:</strong><br>
+    Suhu rata-rata permukaan Bumi meningkat karena energi panas yang terperangkap oleh gas rumah kaca. 
+    Jika suhu permukaan Bumi naik, berdasarkan hukum Stefan-Boltzmann, apa yang terjadi pada energi radiasi 
+    yang dipancarkan Bumi?</p>
+
+    <p><strong>Pembahasan:</strong><br>
+    Berdasarkan rumus E = σ · A · T<sup>4</sup>, energi radiasi sebanding dengan pangkat empat suhu. 
+    Artinya, sedikit kenaikan suhu akan menyebabkan peningkatan energi radiasi yang cukup besar.</p>
+
+    <p><strong>Jawaban:</strong><br>
+    Energi radiasi yang dipancarkan Bumi akan meningkat secara signifikan.</p>
+  </div>
+</section>
+
+<section id="animasi">
+  <h2>Animasi Efek Rumah Kaca</h2>
+  <p style="text-align:center;">Animasi sederhana berikut menunjukkan sinar matahari yang masuk ke Bumi dan panas yang terperangkap.</p>
+  <canvas id="animasiCanvas" width="500" height="300"></canvas>
+</section>
+
+<footer>
+  <p>© 2026 Website Pembelajaran Fisika | Materi Perubahan Iklim</p>
+</footer>
+
+<script>
+  const canvas = document.getElementById('animasiCanvas');
+  const ctx = canvas.getContext('2d');
+
+  let sunY = 0;
+  let heatY = 300;
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Matahari
+    ctx.beginPath();
+    ctx.arc(250, 40, 25, 0, Math.PI * 2);
+    ctx.fillStyle = 'orange';
+    ctx.fill();
+
+    // Bumi
+    ctx.beginPath();
+    ctx.arc(250, 260, 40, 0, Math.PI * 2);
+    ctx.fillStyle = '#2e7d32';
+    ctx.fill();
+
+    // Sinar matahari turun
+    ctx.beginPath();
+    ctx.moveTo(250, 70);
+    ctx.lineTo(250, sunY);
+    ctx.strokeStyle = 'red';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Panas naik (terperangkap)
+    ctx.beginPath();
+    ctx.moveTo(260, 220);
+    ctx.lineTo(260, heatY);
+    ctx.strokeStyle = 'blue';
+    ctx.stroke();
+
+    sunY += 2;
+    heatY -= 1;
+
+    if (sunY > 220) sunY = 70;
+    if (heatY < 150) heatY = 300;
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>
